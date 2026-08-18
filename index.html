@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recast — Resell your movie ticket, keep almost all of it</title>
+<meta name="description" content="Can't make the show? List your ticket for resale at face value. We take a small platform charge, not a scalper's markup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+<div class="egg-overlay" id="eggOverlay">
+  <div class="reel">🎞️</div>
+  <h3>You found the projection booth.</h3>
+  <p>Nobody checks up here. Thanks for looking anyway — go catch your show.</p>
+  <button class="btn btn-ghost btn-sm" onclick="document.getElementById('eggOverlay').classList.remove('show')">Back to the lobby</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="dot"></span>RECAST</div>
+      <div class="nav-links">
+        <a href="#browse">Browse</a>
+        <a href="#demo">How it works</a>
+        <a href="#fees">Pricing</a>
+        <a href="#honest">About</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#browse" class="btn btn-ghost btn-sm">Buy</a>
+        <a href="#demo" class="btn btn-primary btn-sm">Sell a ticket</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Peer-to-peer resale · Small platform charge</span>
+        <h1 class="display">Can't make the show?<br>Someone else <span class="accent">still can.</span></h1>
+        <p class="lead">List your ticket for resale at face value. A buyer picks it up in seconds, you get paid out — we just take a small platform charge, not a scalper's markup.</p>
+        <div class="hero-actions">
+          <a href="#browse" class="btn btn-ghost">Buy a ticket</a>
+          <a href="#demo" class="btn btn-primary">Sell your ticket</a>
+        </div>
+      </div>
+      <div class="stub-stage reveal">
+        <div class="ticket-glow"></div>
+        <div class="ticket">
+          <div class="notch top"></div>
+          <div class="notch bottom"></div>
+          <div class="ticket-main">
+            <p class="film display">DUNE: PART THREE</p>
+            <p class="venue">PVR Select · Screen 4</p>
+            <div class="meta-row">
+              <div class="meta-item">
+                <div class="k">Showtime</div>
+                <div class="v">SAT 7:40 PM</div>
+              </div>
+              <div class="meta-item">
+                <div class="k">Seat</div>
+                <div class="v">G12</div>
+              </div>
+            </div>
+            <div class="holder-row">
+              <div class="k">Holder</div>
+              <div class="holder-name">
+                <span class="holder-out">ARJUN M.</span>
+                <span class="holder-in">PRIYA K.</span>
+              </div>
+            </div>
+          </div>
+          <div class="ticket-stub">
+            <div class="qr"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The product</span>
+        <h2 class="display">List it. Someone buys it. You get paid.</h2>
+        <p>No screenshotting a QR code and hoping it works at the door. Set your price — capped at face value, no scalping — and the first buyer takes it.</p>
+      </div>
+      <div class="demo reveal">
+        <div class="demo-copy">
+          <h3>Try it</h3>
+          <p>This is a live mock of the actual flow — set a buyer name and list it, no real ticket required.</p>
+          <div class="demo-form">
+            <input type="text" id="recipientInput" placeholder="Buyer's name" aria-label="Buyer's name">
+            <button class="btn btn-primary btn-sm" id="sendBtn" type="button">List ticket</button>
+          </div>
+          <div class="demo-status" id="demoStatus">Waiting for a buyer.</div>
+        </div>
+        <div class="demo-visual" id="demoVisual">
+          <div class="avatar filled">YOU</div>
+          <div class="mini-ticket" id="miniTicket">
+            <div class="t display">DUNE PT.3</div>
+            <div class="s">SAT · G12</div>
+          </div>
+          <div class="arrow-path"><span class="pulse-dot" id="pulseDot"></span></div>
+          <div class="avatar" id="rightAvatar">?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="browse">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Live listings</span>
+        <h2 class="display">Seats up for grabs right now.</h2>
+        <p>Every listing here is capped at face value. What you see is what you pay — no surge, no "dynamic pricing."</p>
+      </div>
+      <div class="listings reveal">
+        <div class="listing-card">
+          <div class="listing-thumb thumb-gold">D</div>
+          <div class="listing-info">
+            <h3 class="listing-title">Dune: Part Three</h3>
+            <p class="listing-meta mono">PVR Select · Sat 7:40 PM · Seat G12</p>
+            <div class="listing-bottom">
+              <span class="listing-price">₹350<span class="listing-note">face value</span></span>
+              <button class="btn btn-primary btn-sm buy-btn" type="button">Buy seat</button>
+            </div>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-thumb thumb-velvet">C</div>
+          <div class="listing-info">
+            <h3 class="listing-title">Chaos Theory</h3>
+            <p class="listing-meta mono">INOX Nehru Place · Sun 4:15 PM · Seat D7</p>
+            <div class="listing-bottom">
+              <span class="listing-price">₹280<span class="listing-note">face value</span></span>
+              <button class="btn btn-primary btn-sm buy-btn" type="button">Buy seat</button>
+            </div>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-thumb thumb-gold">M</div>
+          <div class="listing-info">
+            <h3 class="listing-title">Monsoon &amp; Co.</h3>
+            <p class="listing-meta mono">PVR Select · Sat 10:30 PM · Seat F14</p>
+            <div class="listing-bottom">
+              <span class="listing-price">₹320<span class="listing-note">face value</span></span>
+              <button class="btn btn-primary btn-sm buy-btn" type="button">Buy seat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees">
+    <div class="wrap fees">
+      <div class="reveal">
+        <div class="section-head" style="margin-bottom:0;">
+          <span class="eyebrow">Pricing</span>
+          <h2 class="display">The smallest platform charge in resale.</h2>
+          <p>Other resale platforms mark up the ticket 20–30% before it even reaches a buyer. We cap listings at face value and take a flat 5% platform charge — that's it, shown before you list, never hidden after.</p>
+        </div>
+      </div>
+      <div class="receipt reveal">
+        <div class="row">
+          <span>Listed price</span>
+          <span class="v">₹350.00</span>
+        </div>
+        <div class="row">
+          <span>Buyer pays</span>
+          <span class="v">₹350.00</span>
+        </div>
+        <div class="row deduct">
+          <span>Platform charge (5%)</span>
+          <span class="v">−₹17.50</span>
+        </div>
+        <div class="row total">
+          <span>You receive</span>
+          <span class="v">₹332.50</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 class="display">List it. Match it. Recast it.</h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="num display">01</div>
+          <h3>List</h3>
+          <p>Add your booking ID and showtime, and set a price — capped at what you originally paid, no scalping allowed.</p>
+        </div>
+        <div class="step">
+          <div class="num display">02</div>
+          <h3>Sell</h3>
+          <p>The first buyer to grab it pays instantly. Your listing closes the moment it's sold — no double-booking, no chasing payment.</p>
+        </div>
+        <div class="step">
+          <div class="num display">03</div>
+          <h3>Get paid</h3>
+          <p>The ticket moves to their phone, your original booking is cancelled on our end, and your payout lands minus our 5% platform charge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="honest">
+    <div class="wrap">
+      <div class="honest reveal">
+        <div class="honest-grid">
+          <div>
+            <span class="eyebrow">About Recast</span>
+            <h2>We're not going to invent people who love us.</h2>
+            <p>Recast is new. We don't have a wall of five-star reviews to put here, so here's what's actually true instead.</p>
+          </div>
+          <ul class="honest-list">
+            <li>Currently live with theaters across Delhi NCR that support digital ticket reassignment — we're adding more each week.</li>
+            <li>Listings are capped at face value — you can't relist a ₹350 ticket for ₹700, no matter how sold out the show is.</li>
+            <li>Our platform charge is a flat 5%, shown before you list. Not 20–30% buried in a "convenience fee" at checkout.</li>
+            <li>Built by two people who got tired of eating the cost of a ticket nobody else could use.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2 class="display reveal">Stop eating the cost<br>of a plan that changed.</h2>
+      <p class="reveal">List free. We only take our platform charge once your ticket actually sells.</p>
+      <a href="#demo" class="btn btn-primary reveal">List your ticket</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Recast. Not affiliated with any theater chain.</span>
+    <div class="footer-links">
+      <a href="#demo">How it works</a>
+      <a href="#fees">Pricing</a>
+      <a href="#honest">About</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
